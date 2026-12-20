@@ -20,7 +20,15 @@
                         placeholder="بحث باسم العميل أو رقم الطلب..."
                         value="{{ request('search') }}">
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-2">
+                    <select name="vendor_id" class="form-select">
+                        <option value="">-- جميع المتاجر --</option>
+                        @foreach($vendors as $v)
+                            <option value="{{ $v->id }}" @selected(request('vendor_id') == $v->id)>{{ $v->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-2">
                     <select name="status" class="form-select">
                         <option value="">-- جميع الحالات --</option>
                         <option value="pending"      @selected(request('status') === 'pending')>بانتظار التأكيد</option>
@@ -52,6 +60,7 @@
                         <tr>
                             <th>#</th>
                             <th>العميل</th>
+                            <th>المتجر</th>
                             <th>العنوان</th>
                             <th>المجموع</th>
                             <th>رسوم التوصيل</th>
@@ -80,6 +89,7 @@
                                 <div class="fw-semibold">{{ $order->user?->name ?? '—' }}</div>
                                 <div class="small text-muted">{{ $order->user?->phone }}</div>
                             </td>
+                            <td>{{ $order->vendor?->name ?? '—' }}</td>
                             <td class="small">{{ Str::limit($order->address?->address, 40) }}</td>
                             <td>{{ number_format($order->subtotal, 2) }} JD</td>
                             <td>{{ number_format($order->delivery_fee, 2) }} JD</td>
@@ -97,7 +107,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="9" class="text-center text-muted py-5">
+                            <td colspan="10" class="text-center text-muted py-5">
                                 <i class="bi bi-inbox fs-3 d-block mb-2"></i>
                                 لا توجد طلبات بعد
                             </td>

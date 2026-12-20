@@ -61,6 +61,15 @@
         
         <div class="nav-label">المتجر الإلكتروني</div>
         <ul>
+            <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('vendor-table')): ?>
+            <li class="nav-item">
+                <a href="<?php echo e(route('admin.vendors.index')); ?>"
+                    class="nav-link <?php echo e(request()->routeIs('admin.vendors.*') ? 'active' : ''); ?>">
+                    <i class="nav-icon bi bi-shop"></i>
+                    <span>المتاجر</span>
+                </a>
+            </li>
+            <?php endif; ?>
             <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('store-category-table')): ?>
             <li class="nav-item">
                 <a href="<?php echo e(route('admin.store.categories.index')); ?>"

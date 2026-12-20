@@ -21,6 +21,8 @@ class Authenticate extends Middleware
             } elseif ($request->is('lab') || $request->is('lab/*')) {
                 //redirect to lab login
                 return route('lab.login');
+            } elseif ($request->is('vendor') || $request->is('vendor/*')) {
+                return route('vendor.showlogin');
             } else {
                 return route('auth.login');
             }

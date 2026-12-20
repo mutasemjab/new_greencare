@@ -17,6 +17,10 @@ class OrderResource extends JsonResource
             'delivery_fee'   => (float) $this->delivery_fee,
             'total'          => (float) $this->total,
             'notes'          => $this->notes,
+            'vendor_id'      => $this->vendor_id ? (int) $this->vendor_id : null,
+            'vendor'         => $this->whenLoaded('vendor', fn () =>
+                $this->vendor ? new VendorResource($this->vendor) : null
+            ),
             'room_id'        => $this->room_id ?? null,
             'visit_form_id'  => $this->visit_form_id ?? null,
             'items'          => OrderItemResource::collection($this->whenLoaded('items')),

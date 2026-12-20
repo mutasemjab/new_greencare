@@ -10,7 +10,7 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'address_id', 'delivery_zone_id',
+        'user_id', 'vendor_id', 'address_id', 'delivery_zone_id',
         'patient_code', 'patient_id', 'room_id', 'visit_form_id',
         'subtotal', 'delivery_fee', 'total',
         'status', 'payment_status', 'notes',
@@ -25,6 +25,11 @@ class Order extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
     }
 
     public function address()

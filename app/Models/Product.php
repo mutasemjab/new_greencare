@@ -13,7 +13,7 @@ class Product extends Model
     protected array $translatable = ['name', 'description'];
 
     protected $fillable = [
-        'store_category_id', 'name', 'name_en', 'description', 'description_en',
+        'vendor_id', 'store_category_id', 'name', 'name_en', 'description', 'description_en',
         'price', 'sale_price', 'images', 'stock', 'is_active',
     ];
 
@@ -23,6 +23,17 @@ class Product extends Model
         'sale_price' => 'decimal:2',
         'is_active'  => 'boolean',
     ];
+
+    protected static function booted()
+    {
+        // Products created without a vendor (integration API, older clients) go to the house vendor (the first one).
+        static::creating(fn (Product $p) => $p->vendor_id ??= Vendor::orderBy('id')->value('id'));
+    }
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class);
+    }
 
     public function category()
     {
@@ -41,7 +52,9 @@ class Product extends Model
 
     public function scopeActive($query)
     {
-        return $query->where('is_active', true);
+        // visible in the app: product enabled and its vendor enabled
+        return $query->where('is_active', true)
+            ->whereHas('vendor', fn ($q) => $q->where('is_active', true));
     }
 
     public function getEffectivePriceAttribute(): string

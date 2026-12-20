@@ -19,11 +19,19 @@
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body">
             <form method="GET" action="{{ route('admin.store.products.index') }}" class="row g-3">
-                <div class="col-md-5">
+                <div class="col-md-3">
                     <input type="text" name="search" class="form-control" placeholder="بحث بالاسم..."
                         value="{{ request('search') }}">
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
+                    <select name="vendor_id" class="form-select">
+                        <option value="">-- جميع المتاجر --</option>
+                        @foreach($vendors as $v)
+                            <option value="{{ $v->id }}" @selected(request('vendor_id') == $v->id)>{{ $v->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-3">
                     <select name="category_id" class="form-select">
                         <option value="">-- جميع التصنيفات --</option>
                         @foreach($categories as $cat)
@@ -55,6 +63,7 @@
                             <th>#</th>
                             <th>الصورة</th>
                             <th>الاسم</th>
+                            <th>المتجر</th>
                             <th>التصنيف</th>
                             <th>السعر</th>
                             <th>سعر التخفيض</th>
@@ -80,6 +89,7 @@
                                 @endif
                             </td>
                             <td class="fw-semibold">{{ $product->name }}</td>
+                            <td>{{ $product->vendor?->name ?? '—' }}</td>
                             <td>{{ $product->category?->name ?? '—' }}</td>
                             <td>{{ number_format($product->price, 2) }} JD</td>
                             <td>
@@ -121,7 +131,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="9" class="text-center text-muted py-5">
+                            <td colspan="10" class="text-center text-muted py-5">
                                 <i class="bi bi-inbox fs-3 d-block mb-2"></i>
                                 لا توجد منتجات بعد
                             </td>

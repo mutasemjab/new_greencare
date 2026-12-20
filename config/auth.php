@@ -48,6 +48,10 @@ return [
             'driver' => 'session',
             'provider' => 'lab_staff',
         ],
+        'vendor' => [
+            'driver' => 'session',
+            'provider' => 'vendors',
+        ],
         'user-api' => [
             'driver' => 'passport',
             'provider' => 'users',
@@ -96,6 +100,10 @@ return [
         'lab_staff' => [
             'driver' => 'eloquent',
             'model' => App\Models\LabStaff::class,
+        ],
+        'vendors' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Vendor::class,
         ],
         'teachers' => [
             'driver' => 'eloquent',

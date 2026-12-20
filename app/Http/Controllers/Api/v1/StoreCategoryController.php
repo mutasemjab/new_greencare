@@ -39,8 +39,12 @@ class StoreCategoryController extends Controller
         $categoryIds = array_merge([(int) $categoryId], $childIds);
 
         $query = Product::whereIn('store_category_id', $categoryIds)
-            ->where('is_active', true)
-            ->with('category');
+            ->active()
+            ->with('category', 'vendor');
+
+        if ($request->filled('vendor_id')) {
+            $query->where('vendor_id', $request->vendor_id);
+        }
 
         if ($request->filled('search')) {
             $query->where('name', 'like', '%' . $request->search . '%');

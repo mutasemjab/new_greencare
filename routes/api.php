@@ -19,6 +19,7 @@ use App\Http\Controllers\Api\v1\OrderController;
 use App\Http\Controllers\Api\v1\ProductController;
 use App\Http\Controllers\Api\v1\SihatiController;
 use App\Http\Controllers\Api\v1\StoreCategoryController;
+use App\Http\Controllers\Api\v1\VendorController;
 use App\Http\Controllers\Api\v1\TransferController;
 use App\Http\Controllers\Api\v1\VisitFormController;
 use App\Http\Controllers\Api\v1\XrayController;
@@ -37,6 +38,8 @@ Route::prefix('v1')->group(function () {
     Route::get('store/categories/{id}/products', [StoreCategoryController::class, 'products']);
     Route::get('store/products',                 [ProductController::class, 'index']);
     Route::get('store/products/{id}',            [ProductController::class, 'show']);
+    Route::get('store/vendors',                  [VendorController::class, 'index']);
+    Route::get('store/vendors/{id}',             [VendorController::class, 'show']);
     Route::get('nursing/types',                  [NursingController::class, 'types']);
     Route::get('care/services',                  [CareController::class, 'services']);
     Route::get('lab/categories',                 [LabController::class, 'categories']);

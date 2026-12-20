@@ -29,6 +29,9 @@ class PermissionSeeder extends Seeder
             // المنتجات
             'product-table', 'product-add', 'product-edit', 'product-delete',
 
+            // المتاجر (البائعون)
+            'vendor-table', 'vendor-add', 'vendor-edit', 'vendor-delete',
+
             // الطلبات
             'order-table', 'order-edit',
 

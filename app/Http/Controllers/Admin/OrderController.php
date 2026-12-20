@@ -14,7 +14,11 @@ class OrderController extends Controller
             abort(403);
         }
 
-        $query = Order::with(['user', 'address', 'deliveryZone'])->latest();
+        $query = Order::with(['user', 'vendor', 'address', 'deliveryZone'])->latest();
+
+        if ($request->filled('vendor_id')) {
+            $query->where('vendor_id', $request->vendor_id);
+        }
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -29,7 +33,9 @@ class OrderController extends Controller
 
         $orders = $query->paginate(20)->withQueryString();
 
-        return view('admin.orders.index', compact('orders'));
+        $vendors = \App\Models\Vendor::orderBy('sort_order')->get();
+
+        return view('admin.orders.index', compact('orders', 'vendors'));
     }
 
     public function show(Order $order)
@@ -38,7 +44,7 @@ class OrderController extends Controller
             abort(403);
         }
 
-        $order->load(['user', 'address.deliveryZone', 'items.product']);
+        $order->load(['user', 'vendor', 'address.deliveryZone', 'items.product']);
 
         return view('admin.orders.show', compact('order'));
     }

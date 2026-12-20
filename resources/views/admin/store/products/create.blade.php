@@ -20,6 +20,17 @@
             <form action="{{ route('admin.store.products.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
+                {{-- Vendor --}}
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">المتجر <span class="text-danger">*</span></label>
+                    <select name="vendor_id" class="form-select @error('vendor_id') is-invalid @enderror" required>
+                        @foreach($vendors as $v)
+                            <option value="{{ $v->id }}" @selected(old('vendor_id', request('vendor_id')) == $v->id)>{{ $v->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('vendor_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                </div>
+
                 {{-- Category --}}
                 <div class="mb-3">
                     <label class="form-label fw-semibold">التصنيف <span class="text-danger">*</span></label>

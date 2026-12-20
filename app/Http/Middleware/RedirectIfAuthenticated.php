@@ -30,6 +30,8 @@ class RedirectIfAuthenticated
                 } elseif ($request->is('lab') || $request->is('lab/*')) {
                     //redirect lab dashboard
                     return redirect(RouteServiceProvider::Lab);
+                } elseif ($request->is('vendor') || $request->is('vendor/*')) {
+                    return redirect(RouteServiceProvider::Vendor);
                 } else {
                     //redirect front end  in case there is front
                     return redirect(RouteServiceProvider::Home);

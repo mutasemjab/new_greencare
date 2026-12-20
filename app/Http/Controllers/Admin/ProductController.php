@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\StoreCategory;
+use App\Models\Vendor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -16,7 +17,11 @@ class ProductController extends Controller
             abort(403);
         }
 
-        $query = Product::with('category')->latest();
+        $query = Product::with('category', 'vendor')->latest();
+
+        if ($request->filled('vendor_id')) {
+            $query->where('vendor_id', $request->vendor_id);
+        }
 
         if ($request->filled('category_id')) {
             $query->where('store_category_id', $request->category_id);
@@ -28,8 +33,9 @@ class ProductController extends Controller
 
         $products   = $query->paginate(20)->withQueryString();
         $categories = StoreCategory::active()->get();
+        $vendors    = Vendor::orderBy('sort_order')->get();
 
-        return view('admin.store.products.index', compact('products', 'categories'));
+        return view('admin.store.products.index', compact('products', 'categories', 'vendors'));
     }
 
     public function create()
@@ -39,8 +45,9 @@ class ProductController extends Controller
         }
 
         $categories = StoreCategory::active()->get();
+        $vendors    = Vendor::orderBy('sort_order')->get();
 
-        return view('admin.store.products.create', compact('categories'));
+        return view('admin.store.products.create', compact('categories', 'vendors'));
     }
 
     public function store(Request $request)
@@ -50,6 +57,7 @@ class ProductController extends Controller
         }
 
         $data = $request->validate([
+            'vendor_id'         => 'required|exists:vendors,id',
             'store_category_id' => 'required|exists:store_categories,id',
             'name'              => 'required|string|max:255',
             'description'       => 'nullable|string',
@@ -84,8 +92,9 @@ class ProductController extends Controller
         }
 
         $categories = StoreCategory::active()->get();
+        $vendors    = Vendor::orderBy('sort_order')->get();
 
-        return view('admin.store.products.edit', compact('product', 'categories'));
+        return view('admin.store.products.edit', compact('product', 'categories', 'vendors'));
     }
 
     public function update(Request $request, Product $product)
@@ -95,6 +104,7 @@ class ProductController extends Controller
         }
 
         $data = $request->validate([
+            'vendor_id'         => 'required|exists:vendors,id',
             'store_category_id' => 'required|exists:store_categories,id',
             'name'              => 'required|string|max:255',
             'description'       => 'nullable|string',

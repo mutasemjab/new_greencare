@@ -91,8 +91,8 @@
                                         <div class="fw-semibold">{{ $item->product?->name ?? $item->product_name }}</div>
                                     </td>
                                     <td class="text-center">{{ $item->quantity }}</td>
-                                    <td class="text-end">{{ number_format($item->price, 2) }} JD</td>
-                                    <td class="text-end fw-semibold">{{ number_format($item->price * $item->quantity, 2) }} JD</td>
+                                    <td class="text-end">{{ number_format($item->unit_price, 2) }} JD</td>
+                                    <td class="text-end fw-semibold">{{ number_format($item->total, 2) }} JD</td>
                                 </tr>
                                 @endforeach
                             </tbody>
@@ -163,6 +163,10 @@
                     <i class="bi bi-info-circle me-2"></i>معلومات الطلب
                 </div>
                 <div class="card-body">
+                    <div class="mb-2">
+                        <span class="text-muted small">المتجر:</span>
+                        <div class="fw-semibold">{{ $order->vendor?->name ?? '—' }}</div>
+                    </div>
                     <div class="mb-2">
                         <span class="text-muted small">تاريخ الطلب:</span>
                         <div class="fw-semibold">{{ $order->created_at->format('Y/m/d H:i') }}</div>

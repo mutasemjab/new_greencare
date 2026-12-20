@@ -61,6 +61,7 @@ class OrderController extends Controller
 
         $order = Order::create([
             'user_id'          => $user->id,
+            'vendor_id'        => $cart->items->first()->product?->vendor_id, // cart is single-vendor (see CartController::addItem)
             'address_id'       => $address->id,
             'delivery_zone_id' => $address->delivery_zone_id,
             'patient_code'     => $request->patient_code,
@@ -88,7 +89,7 @@ class OrderController extends Controller
         // Clear cart
         $cart->items()->delete();
 
-        $order->load('items', 'address.deliveryZone');
+        $order->load('items', 'address.deliveryZone', 'vendor');
 
         if ($room) {
             $itemsSummary = $order->items->map(fn ($i) => "{$i->product_name} × {$i->quantity}")->implode('، ');
@@ -104,6 +105,7 @@ class OrderController extends Controller
     public function index(Request $request)
     {
         $orders = Order::where('user_id', $request->user('user-api')->id)
+            ->with('vendor')
             ->latest()
             ->paginate(15);
 
@@ -113,7 +115,7 @@ class OrderController extends Controller
     public function show(Request $request, $id)
     {
         $order = Order::where('user_id', $request->user('user-api')->id)
-            ->with('items', 'address.deliveryZone')
+            ->with('items', 'address.deliveryZone', 'vendor')
             ->findOrFail($id);
 
         return $this->success(new OrderResource($order));

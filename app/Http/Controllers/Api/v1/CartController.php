@@ -34,11 +34,21 @@ class CartController extends Controller
         $request->validate([
             'product_id' => 'required|exists:products,id',
             'quantity'   => 'required|integer|min:1',
+            'replace_cart' => 'sometimes|boolean',
         ]);
 
-        $product = Product::where('is_active', true)->findOrFail($request->product_id);
+        $product = Product::active()->findOrFail($request->product_id);
 
         $cart = $this->getUserCart($request);
+
+        // One cart = one shop. Adding from another shop needs replace_cart=true (empties the cart first).
+        $otherVendor = $cart->items()->whereHas('product', fn ($q) => $q->where('vendor_id', '!=', $product->vendor_id))->exists();
+        if ($otherVendor) {
+            if (!$request->boolean('replace_cart')) {
+                return $this->error('السلة تحتوي على منتجات من متجر آخر، يجب تفريغ السلة أولاً', ['code' => 'different_vendor'], 409);
+            }
+            $cart->items()->delete();
+        }
 
         $item = CartItem::where('cart_id', $cart->id)
             ->where('product_id', $product->id)

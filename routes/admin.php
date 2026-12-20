@@ -29,6 +29,7 @@ use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\StoreCategoryController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\VendorController;
 use App\Http\Controllers\Admin\VisitFormController;
 use App\Http\Controllers\Admin\VisitFormFieldController;
 use App\Http\Controllers\Admin\XrayController;
@@ -79,6 +80,8 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
             'as'         => 'admin.store',
             'parameters' => ['products' => 'product'],
         ]);
+
+        Route::resource('vendors', VendorController::class, ['as' => 'admin'])->except('show');
 
         // ── Delivery Zones ────────────────────────────────────────────────────
         Route::resource('delivery-zones', DeliveryZoneController::class, [

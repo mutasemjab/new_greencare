@@ -23,6 +23,10 @@ class ProductResource extends JsonResource
             'images'      => $images,
             'stock'       => (int) $this->stock,
             'category_id' => (int) $this->store_category_id,
+            'vendor_id'   => $this->vendor_id ? (int) $this->vendor_id : null,
+            'vendor'      => $this->whenLoaded('vendor', fn () =>
+                $this->vendor ? new VendorResource($this->vendor) : null
+            ),
             'is_active'   => $this->is_active,
             'sort_order'  => $this->sort_order ?? null,
             'category'    => $this->whenLoaded('category', fn () =>

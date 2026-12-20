@@ -61,6 +61,15 @@
         {{-- Store --}}
         <div class="nav-label">المتجر الإلكتروني</div>
         <ul>
+            @can('vendor-table')
+            <li class="nav-item">
+                <a href="{{ route('admin.vendors.index') }}"
+                    class="nav-link {{ request()->routeIs('admin.vendors.*') ? 'active' : '' }}">
+                    <i class="nav-icon bi bi-shop"></i>
+                    <span>المتاجر</span>
+                </a>
+            </li>
+            @endcan
             @can('store-category-table')
             <li class="nav-item">
                 <a href="{{ route('admin.store.categories.index') }}"
